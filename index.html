@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmLens: Plant Leaf Disease Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <head>
+    <!-- ...other meta tags... -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Link to your new CSS file -->
+    <link rel="stylesheet" href="style.css"> 
+</head>
+        
+    
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Main Application Container -->
+    <div id="main-app">
+        <!-- Navigation -->
+        <nav class="bg-white/80 backdrop-blur-md shadow-md sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center">
+                        <svg class="h-8 w-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.414 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                        <span class="font-bold text-xl ml-2 text-gray-800">FarmLens</span>
+                    </div>
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#home" class="text-gray-600 hover:text-green-600 font-medium nav-link-underline">Home</a>
+                        <a href="#about" class="text-gray-600 hover:text-green-600 font-medium nav-link-underline">About</a>
+                        <a href="#features" class="text-gray-600 hover:text-green-600 font-medium nav-link-underline">Features</a>
+                        <a href="#detector" class="text-gray-600 hover:text-green-600 font-medium nav-link-underline">Try Now</a>
+                    </div>
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden flex items-center">
+                        <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-white hover:bg-green-600 focus:outline-none">
+                            <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                                <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                                <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <a href="#home" class="text-gray-600 hover:bg-green-600 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                    <a href="#about" class="text-gray-600 hover:bg-green-600 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                    <a href="#features" class="text-gray-600 hover:bg-green-600 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Features</a>
+                    <a href="#detector" class="text-gray-600 hover:bg-green-600 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Try Now</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div>
+            <header id="home" class="hero-bg text-white">
+                <div class="max-w-7xl mx-auto py-32 sm:py-48 px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white drop-shadow-lg">Capture. Detect. Grow.</h1>
+                    <p class="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-gray-200 drop-shadow-md">Advanced AI to detect plant leaf diseases instantly. Secure your crops, ensure your yield.</p>
+                    <div class="mt-10">
+                        <a href="#detector" class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-10 rounded-full text-lg transition duration-300 shadow-xl hover:shadow-2xl transform hover:scale-105">Start Detecting Now</a>
+                    </div>
+                </div>
+            </header>
+            <main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                
+                <!-- About Section -->
+                <section id="about" class="py-16">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-extrabold text-gray-900 tracking-tight">What is FarmLens?</h2>
+                        <p class="mt-4 text-xl text-gray-600">A revolution in modern agriculture.</p>
+                    </div>
+                    <div class="max-w-4xl mx-auto text-lg text-gray-700 space-y-6">
+                        <p>FarmLens is an advanced tool designed to help farmers and gardeners. By using our cutting-edge Artificial Intelligence (AI) technology, you can easily detect plant leaf diseases at a very early stage.</p>
+                        <p>Simply click a photo of a diseased leaf and upload it to our system. Our AI model will instantly analyze the image and provide you with an accurate diagnosis, including the name of the disease and a confidence score. This allows you to take timely action, save your crops from damage, and increase your yield.</p>
+                    </div>
+                </section>
+
+                <!-- Features Section -->
+                <section id="features" class="py-16 bg-white rounded-3xl shadow-xl"><div class="text-center mb-16"><h2 class="text-4xl font-extrabold text-gray-900 tracking-tight">Why Choose FarmLens?</h2><p class="mt-4 text-xl text-gray-600">Cutting-edge features for modern farming.</p></div><div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4"><div class="bg-gray-50 p-8 rounded-2xl shadow-lg transition-all duration-300 feature-card"><div class="flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-6"><svg class="h-8 w-8 text-green-600"  fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><h3 class="text-xl font-bold mb-2">Automated Detection</h3><p class="text-gray-600">Our AI automatically identifies diseases from leaf images, saving you time and effort.</p></div><div class="bg-gray-50 p-8 rounded-2xl shadow-lg transition-all duration-300 feature-card"><div class="flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-6"><svg class="h-8 w-8 text-green-600"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />  <path d="M22 12A10 10 0 0 0 12 2v10z" /></svg></div><h3 class="text-xl font-bold mb-2">High Accuracy</h3><p class="text-gray-600">Trained on millions of images, our model provides highly accurate diagnoses.</p></div><div class="bg-gray-50 p-8 rounded-2xl shadow-lg transition-all duration-300 feature-card"><div class="flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-6"><svg class="h-8 w-8 text-green-600"  width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M12 3a1 1 0 0 1 1 1v4a1 1 0 0 1 -2 0v-4a1 1 0 0 1 1 -1z" /><path d="M15.5 5.5a1 1 0 0 1 .707 .293l3 3a1 1 0 0 1 -1.414 1.414l-3-3a1 1 0 0 1 .707 -1.707z" /><path d="M21 12a1 1 0 0 1 -1 1h-4a1 1 0 0 1 0 -2h4a1 1 0 0 1 1 1z" /><path d="M15.5 18.5a1 1 0 0 1 -.707 .293l-3 3a1 1 0 0 1 -1.414 -1.414l3-3a1 1 0 0 1 .707 1.121z" /><path d="M12 21a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 2 0v4a1 1 0 0 1 -1 1z" /><path d="M8.5 18.5a1 1 0 0 1 -.707 -.293l-3-3a1 1 0 0 1 1.414 -1.414l3 3a1 1 0 0 1 -.707 1.707z" /><path d="M3 12a1 1 0 0 1 1 -1h4a1 1 0 0 1 0 2h-4a1 1 0 0 1 -1 -1z" /><path d="M8.5 5.5a1 1 0 0 1 .707 -.293l3-3a1 1 0 0 1 1.414 1.414l-3 3a1 1 0 0 1 -1.414 -1.414z" /></svg></div><h3 class="text-xl font-bold mb-2">Instant Results</h3><p class="text-gray-600">Get a diagnosis in just a few seconds, allowing you to respond to threats quickly.</p></div></div></section>
+
+                <!-- Detector Section -->
+                <section id="detector" class="py-16">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-extrabold text-gray-900 tracking-tight">Try FarmLens Now!</h2>
+                        <p class="mt-4 text-xl text-gray-600">Upload a leaf image and let our AI do the rest.</p>
+                    </div>
+                    <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-2xl max-w-4xl mx-auto">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                            <div id="image-upload-area" class="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center cursor-pointer hover:border-green-500 hover:bg-green-50 transition-all duration-300">
+                                <input type="file" id="image-upload-input" class="hidden" accept="image/*">
+                                <svg class="mx-auto h-16 w-16 text-gray-400"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />  <polyline points="17 8 12 3 7 8" />  <line x1="12" y1="3" x2="12" y2="15" /></svg>
+                                <p class="mt-4 text-lg font-semibold text-gray-700">
+                                    <span class="text-green-600">Click to upload</span> or drag & drop
+                                </p>
+                                <p class="text-sm text-gray-500 mt-1">Supports: PNG, JPG, JPEG</p>
+                            </div>
+                            <div id="analysis-section" class="hidden fade-in">
+                                <div class="mb-4"><img id="image-preview" src="" alt="Image Preview" class="rounded-2xl shadow-lg max-h-72 mx-auto"></div>
+                                <div id="results-area" class="text-center">
+                                    <div id="loading-spinner" class="hidden my-4 flex flex-col items-center justify-center">
+                                        <div class="w-16 h-16 border-4 border-dashed rounded-full animate-spin border-green-600"></div>
+                                        <p class="mt-4 text-gray-600 font-semibold">Analyzing Image...</p>
+                                    </div>
+                                    <div id="results-display" class="hidden fade-in bg-gray-50 p-6 rounded-2xl">
+                                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Analysis Complete</h3>
+                                        <p class="text-xl"><strong>Disease:</strong> <span id="disease-name" class="font-bold text-red-600"></span></p>
+                                        <p class="text-lg mt-2"><strong>Confidence:</strong> <span id="confidence-score" class="font-bold text-green-700"></span></p>
+                                        <div id="error-display" class="hidden error-message"></div>
+                                        <button id="clear-button" class="mt-6 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-full transition duration-300">Analyze Another</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white">
+            <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-center">
+                <p class="text-lg">&copy; 2025 FarmLens. All rights reserved.</p>
+                <p class="mt-2 text-sm text-gray-400">FarmLens: Capture. Detect. Grow.</p>
+            </div>
+        </footer>
+    </div>
+
+    
+        
+    <body>
+    <!-- All your HTML content -->
+
+    <!-- Link to your new JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
+
+</body>
+</html>
